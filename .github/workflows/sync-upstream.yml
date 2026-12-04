@@ -1,0 +1,90 @@
+name: sync-upstream
+
+on:
+  schedule:
+    - cron: '0 22 * * *'      # 每天 06:00 北京时间
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      new: ${{ steps.chk.outputs.new }}
+      tag: ${{ steps.chk.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: chk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG=$(gh api repos/yangbin1322/hongguo-player/releases/latest --jq .tag_name)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::上游最新版 $TAG 已镜像，跳过"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::发现上游新版本 $TAG，开始同步"
+          fi
+
+      - if: steps.chk.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.chk.outputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          gh release download "$TAG" -R yangbin1322/hongguo-player -D dist
+          ls -l dist
+          # 逐个比对上游 digest，不一致直接失败
+          gh api "repos/yangbin1322/hongguo-player/releases/tags/$TAG" \
+            --jq '.assets[] | "\(.name) \(.digest)"' | while read -r n d; do
+            want="${d#sha256:}"
+            got=$(sha256sum "dist/$n" | cut -d' ' -f1)
+            if [ "$got" != "$want" ]; then echo "::error::校验失败 $n"; exit 1; fi
+            echo "OK $n $got"
+          done
+          BODY=$(gh api "repos/yangbin1322/hongguo-player/releases/tags/$TAG" --jq .body)
+          {
+            echo "安装包原样搬运自上游 [$TAG](https://github.com/yangbin1322/hongguo-player/releases/tag/$TAG)，未做任何修改。"
+            echo
+            echo "下载页：https://ivanxxxxyyuffff.github.io/hongguo-player/"
+            echo
+            echo "$BODY"
+          } > notes.md
+          gh release create "$TAG" --title "$TAG" --notes-file notes.md dist/*
+          pwsh -NoProfile -File tools/sync.ps1 -Tag "$TAG" -Token "$GH_TOKEN"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/versions.json
+          git diff --cached --quiet || git commit -m "sync: 上游 $TAG"
+          git push
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.new == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: d
+        uses: actions/deploy-pages@v4

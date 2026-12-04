@@ -1,0 +1,36 @@
+{
+  "tag": "v1.2.36",
+  "name": "短剧播放器 v1.2.36",
+  "published_at": "2026-12-03T11:05:41Z",
+  "upstream": "https://github.com/yangbin1322/hongguo-player",
+  "page": "https://ivanxxxxyyuffff.github.io/hongguo-player/",
+  "assets": [
+    {
+      "name": "hongguo-v1.2.36-macos-universal.zip",
+      "size": 27877116,
+      "sha256": "B2F413BE241B2E6D6C1970C790069373D53F00623A501CC0978D44DEC0AB4283",
+      "platform": "macos",
+      "kind": "zip",
+      "url": "https://github.com/IvanXxxxyyuffff/hongguo-player/releases/download/v1.2.36/hongguo-v1.2.36-macos-universal.zip",
+      "upstream": "https://github.com/yangbin1322/hongguo-player/releases/download/v1.2.36/hongguo-v1.2.36-macos-universal.zip"
+    },
+    {
+      "name": "hongguo-v1.2.36-windows-amd64.exe",
+      "size": 32955392,
+      "sha256": "2565EBF5520E75C24FF4A615D56CE4FF764CF45ECB1C6CF9ACA22B7C500EF987",
+      "platform": "windows",
+      "kind": "exe",
+      "url": "https://github.com/IvanXxxxyyuffff/hongguo-player/releases/download/v1.2.36/hongguo-v1.2.36-windows-amd64.exe",
+      "upstream": "https://github.com/yangbin1322/hongguo-player/releases/download/v1.2.36/hongguo-v1.2.36-windows-amd64.exe"
+    },
+    {
+      "name": "hongguo-v1.2.36-windows-amd64.zip",
+      "size": 19892741,
+      "sha256": "8D97CAA6B0DA0040B636D0F3441BF1BD4D7692A80E2B6DF2084A74B90686FA36",
+      "platform": "windows",
+      "kind": "zip",
+      "url": "https://github.com/IvanXxxxyyuffff/hongguo-player/releases/download/v1.2.36/hongguo-v1.2.36-windows-amd64.zip",
+      "upstream": "https://github.com/yangbin1322/hongguo-player/releases/download/v1.2.36/hongguo-v1.2.36-windows-amd64.zip"
+    }
+  ]
+}

@@ -215,7 +215,7 @@
       <div class="table-scroll">
         <table>
           <thead><tr><th>文件</th><th>大小</th><th>SHA-256</th></tr></thead>
-          <tbody>
+          <tbody id="sha-body">
             <tr><td><code>hongguo-v1.2.36-windows-amd64.zip</code></td><td>19,892,741 B</td><td><code>8D97CAA6B0DA0040B636D0F3441BF1BD4D7692A80E2B6DF2084A74B90686FA36</code></td></tr>
             <tr><td><code>hongguo-v1.2.36-windows-amd64.exe</code></td><td>32,955,392 B</td><td><code>2565EBF5520E75C24FF4A615D56CE4FF764CF45ECB1C6CF9ACA22B7C500EF987</code></td></tr>
             <tr><td><code>hongguo-v1.2.36-macos-universal.zip</code></td><td>27,877,116 B</td><td><code>B2F413BE241B2E6D6C1970C790069373D53F00623A501CC0978D44DEC0AB4283</code></td></tr>
@@ -236,20 +236,50 @@
 
 <script>
 (async function () {
+  var s = document.getElementById('sha-body');
+  function setVer(v) {
+    var a = document.getElementById('version-tag'), b = document.getElementById('version-code');
+    if (a) a.textContent = v;
+    if (b) b.textContent = v;
+  }
+  function fmtSize(n) { return Number(n).toLocaleString('en-US') + ' B'; }
+  function bind(assets) {
+    assets.forEach(function (a) {
+      var id = a.kind === 'exe' ? 'dl-exe' : (a.platform === 'macos' ? 'dl-mac' : 'dl-win');
+      var el = document.getElementById(id);
+      if (el && a.url) el.href = a.url;
+    });
+  }
+  function renderTable(rows) {
+    if (!s || !rows.length) return;
+    s.textContent = '';
+    rows.forEach(function (a) {
+      var tr = document.createElement('tr');
+      ['name', 'size', 'sha256'].forEach(function (k) {
+        var td = document.createElement('td');
+        if (k === 'size') { td.textContent = fmtSize(a.size); }
+        else { var c = document.createElement('code'); c.textContent = a[k] || ''; td.appendChild(c); }
+        tr.appendChild(td);
+      });
+      s.appendChild(tr);
+    });
+  }
   try {
-    var r = await fetch('https://api.github.com/repos/IvanXxxxyyuffff/hongguo-player/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
-    if (!r.ok) return;
-    var rel = await r.json();
-    var tag = rel.tag_name || '';
-    if (tag) {
-      document.getElementById('version-tag').textContent = tag;
-      document.getElementById('version-code').textContent = tag;
+    var r = await fetch('docs/versions.json', { cache: 'no-store' });
+    if (r.ok) {
+      var d = await r.json();
+      if (d.tag) setVer(d.tag);
+      bind(d.assets || []);
+      renderTable(d.assets || []);
+      return;
     }
-    var map = {
-      'dl-win': /windows-amd64\.zip$/,
-      'dl-mac': /macos-universal\.zip$/,
-      'dl-exe': /windows-amd64\.exe$/
-    };
+  } catch (e) {}
+  try {
+    var r2 = await fetch('https://api.github.com/repos/IvanXxxxyyuffff/hongguo-player/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r2.ok) return;
+    var rel = await r2.json();
+    if (rel.tag_name) setVer(rel.tag_name);
+    var map = { 'dl-win': /windows-amd64\.zip$/, 'dl-mac': /macos-universal\.zip$/, 'dl-exe': /windows-amd64\.exe$/ };
     (rel.assets || []).forEach(function (a) {
       Object.keys(map).forEach(function (id) {
         if (map[id].test(a.name)) {
