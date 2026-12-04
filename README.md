@@ -1,5 +1,5 @@
 > **本仓库是镜像分发站**：安装包原样搬运自上游 [yangbin1322/hongguo-player](https://github.com/yangbin1322/hongguo-player)，未做任何修改。
-> 下载页：**https://ivanxxxyyuffff.github.io/hongguo-player/** ｜ 直接下载：[Releases](../../releases/latest)
+> 下载页：**https://ivanxxxxyyuffff.github.io/hongguo-player/** ｜ 直接下载：[Releases](../../releases/latest)
 > 上游更新后本仓库会跟进同步。若本仓库下载慢，可用上游下载页或蓝奏云。
 <div align="center">
 
@@ -17,7 +17,7 @@
 
 Windows 10 / 11 (64 位) · macOS (Intel 与 Apple 芯片通用) · 免费无广告
 
-下载页: **https://ivanxxxyyuffff.github.io/hongguo-player/** · 也可以到 [Releases](../../releases/latest) 下载
+下载页: **https://ivanxxxxyyuffff.github.io/hongguo-player/** · 也可以到 [Releases](../../releases/latest) 下载
 
 打不开上面的链接? 用蓝奏云 (无需密码): **[wwalp.lanzout.com/b0rbj88ji](https://wwalp.lanzout.com/b0rbj88ji)**
 
