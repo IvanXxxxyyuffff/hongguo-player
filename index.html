@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短剧播放器 · 红果短剧 / 漫剧 电脑版</title>
+<meta name="description" content="红果短剧、漫剧、AI 剧的非官方电脑客户端。免费、无广告、免登录，支持 Windows 10/11 与 macOS。">
+<link rel="icon" href="docs/icon.png">
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --panel:#121214;
+    --panel-2:#17171a;
+    --line:rgba(255,255,255,.09);
+    --fg:#f2f1ef;
+    --muted:#a3a09b;
+    --accent:#ff3b30;
+    --accent-ink:#fff;
+    --radius:16px;
+    --max:1000px;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:dark}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  header{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .brand img{width:44px;height:44px;border-radius:11px}
+  .brand span{font-size:14px;color:var(--muted);letter-spacing:.02em}
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(34px,5.2vw,52px);
+    line-height:1.12;
+    letter-spacing:-.025em;
+    font-weight:750;
+  }
+  .lede{margin:0 0 26px;font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:640px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+  .tag{
+    font-size:13px;color:#d9d6d1;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 12px;
+    background:var(--panel);
+  }
+  .tag b{color:var(--fg);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;flex-direction:column;justify-content:center;
+    min-width:238px;
+    padding:13px 20px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    text-decoration:none;
+    transition:border-color .15s ease,background .15s ease,transform .15s ease;
+  }
+  .btn:hover{border-color:rgba(255,255,255,.24);background:var(--panel-2)}
+  .btn:active{transform:translateY(1px)}
+  .btn .t{font-weight:650;font-size:15px}
+  .btn .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{background:#ff4a40;border-color:#ff4a40}
+  .btn.primary .s{color:rgba(255,255,255,.82)}
+  .meta{margin-top:18px;font-size:13px;color:var(--muted)}
+  .meta code{color:#d9d6d1;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  main section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:24px;letter-spacing:-.015em;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .shot{
+    display:block;width:100%;height:auto;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--panel);
+  }
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .cell{background:var(--panel);padding:22px 22px 24px}
+  .cell h3{margin:0 0 6px;font-size:15.5px;font-weight:650}
+  .cell p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .steps li{position:relative;padding-left:38px;color:#cfccc7;font-size:15px}
+  .steps li::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:1px;
+    width:24px;height:24px;border-radius:50%;
+    display:grid;place-items:center;
+    font-size:12px;font-weight:700;
+    background:var(--panel-2);border:1px solid var(--line);color:var(--fg);
+  }
+  .steps b{color:var(--fg)}
+  details{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px;margin-top:14px}
+  summary{cursor:pointer;font-size:14px;color:var(--muted);outline:none}
+  summary:hover{color:var(--fg)}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:500}
+  td code{word-break:break-all;color:#d9d6d1;font-size:11.5px;line-height:1.5}
+  .table-scroll{overflow-x:auto}
+  footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
+  footer p{margin:0 0 8px}
+  footer a{color:#cfccc7;text-decoration:underline;text-underline-offset:3px}
+  .note{font-size:13px;color:var(--muted);margin-top:22px;padding-left:14px;border-left:2px solid var(--line)}
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .btn{width:100%}
+    header{padding-top:44px}
+  }
+  :focus-visible{outline:2px solid #7aa7ff;outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="docs/icon.png" alt="短剧播放器图标">
+      <span>非官方第三方客户端 · 镜像分发</span>
+    </div>
+    <h1>短剧播放器</h1>
+    <p class="lede">不用安卓模拟器，直接在电脑上刷红果短剧、漫剧和 AI 剧。免费、无广告、免登录，支持 Windows 10/11 与 macOS（Intel / Apple 芯片）。</p>
+    <div class="tags">
+      <span class="tag"><b>免费</b> 无广告</span>
+      <span class="tag"><b>免登录</b> 可看</span>
+      <span class="tag"><b>漫剧</b> Anime4K 增强</span>
+      <span class="tag">自动连播 · 竖屏 · 小窗</span>
+      <span class="tag" id="version-tag">v1.2.36</span>
+    </div>
+    <div class="actions">
+      <a class="btn primary" id="dl-win" href="https://github.com/IvanXxxxyyuffff/hongguo-player/releases/latest">
+        <span class="t">下载 Windows 版</span>
+        <span class="s">Windows 10/11 64 位 · 免安装 zip</span>
+      </a>
+      <a class="btn" id="dl-mac" href="https://github.com/IvanXxxxyyuffff/hongguo-player/releases/latest">
+        <span class="t">下载 macOS 版</span>
+        <span class="s">Intel 与 Apple 芯片通用</span>
+      </a>
+      <a class="btn" id="dl-exe" href="https://github.com/IvanXxxxyyuffff/hongguo-player/releases/latest">
+        <span class="t">Windows 主程序 .exe</span>
+        <span class="s">仅供程序内自动更新使用</span>
+      </a>
+    </div>
+    <p class="meta">当前版本 <code id="version-code">v1.2.36</code> · 安装包原样搬运自上游，未做任何修改 · 校验值见页面底部</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>装好就能刷</h2>
+      <p class="sub">下载 zip 解压即用，不需要安装器，也不需要安卓模拟器。</p>
+      <ol class="steps">
+        <li><b>Windows：</b>下载 zip，解压到单独文件夹，双击 <b>短剧播放器.exe</b>。首次运行若缺少 WebView2 或 HEVC 扩展，程序目录里的安装包会自动补上。</li>
+        <li><b>macOS：</b>解压得到 <b>短剧播放器.app</b>，拖进「应用程序」。未签名应用若提示损坏，在终端执行 <b>xattr -cr /Applications/短剧播放器.app</b>。</li>
+        <li><b>杀毒误报：</b>程序没有购买代码签名证书，自动更新又会替换自身文件，容易被 <b>!ml</b> 规则误判。添加文件夹排除即可，详见下方说明。</li>
+      </ol>
+      <p class="note">在线观看不需要登录；登录后收藏、点赞、历史会与手机端红果 App 同步。下载的视频是加密格式，只能在本程序内离线播放。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>界面</h2>
+      <p class="sub">沉浸式竖屏刷剧，滚轮或方向键切换，看完自动下一集。</p>
+      <img class="shot" src="docs/screenshots/recommend.png" alt="短剧播放器推荐页截图" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>功能</h2>
+      <p class="sub">为电脑鼠标和键盘做的客户端，不是手机 App 的放大版。</p>
+      <div class="grid">
+        <div class="cell"><h3>沉浸式刷剧</h3><p>推荐 / 分类信息流，滚轮、方向键切换，边刷边预加载。</p></div>
+        <div class="cell"><h3>自动连播</h3><p>自动下一集、下一季，记住上次看到哪一集。</p></div>
+        <div class="cell"><h3>漫剧画质增强</h3><p>锐化与 Anime4K 动漫增强，漫剧、AI 剧线条更干净。</p></div>
+        <div class="cell"><h3>搜索与榜单</h3><p>搜索联想、多维筛选、排行榜、新剧日历，找剧不用翻手机。</p></div>
+        <div class="cell"><h3>弹幕与评论</h3><p>弹幕点赞、回复、+1，评论区在画面右侧展开，与手机端互通。</p></div>
+        <div class="cell"><h3>小窗与竖屏</h3><p>窗口置顶边工作边追；竖屏剧窗口自动收窄，不留黑边。</p></div>
+        <div class="cell"><h3>追剧管理</h3><p>收藏、点赞、历史、预约，可按真人剧 / 漫剧 / AI 剧筛选。</p></div>
+        <div class="cell"><h3>解码兜底</h3><p>硬件解码不可用时自动转软件解码，不会只有声音没画面。</p></div>
+        <div class="cell"><h3>双平台</h3><p>Windows 10/11 64 位；macOS 同时支持 Intel 与 Apple 芯片。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <p class="sub">上游 README 里有完整排查步骤，这里是最常遇到的三条。</p>
+      <details>
+        <summary>杀毒软件报毒 / 程序被删？</summary>
+        <p>是误报。程序没有代码签名，且会自动更新替换自身文件，容易被机器学习规则判成可疑。Windows 安全中心在「保护历史记录」里还原并允许，再把程序所在文件夹加入排除项；360、火绒同理。</p>
+      </details>
+      <details>
+        <summary>提示「获取播放地址失败」或「设备自动注册失败」？</summary>
+        <p>红果接口经常调整，先更新到最新版。注册失败通常是网络环境问题：关掉 VPN / 代理 / 加速器；把 <code>log.snssdk.com</code>、<code>snssdk.com</code> 加入广告过滤白名单；公司或校园网拦截时换手机热点。</p>
+      </details>
+      <details>
+        <summary>只有声音没有画面？</summary>
+        <p>先点播放器提示条上的「重启程序」，让 HEVC 扩展生效；仍不行就重启电脑，或双击程序目录里的 <code>HEVC视频扩展-双击安装.appx</code> 手动安装。远程桌面和虚拟机通常没有硬件解码，会走软件解码。</p>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>文件校验</h2>
+      <p class="sub">下载后可比对 SHA-256，确认文件与上游发布一致。</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>文件</th><th>大小</th><th>SHA-256</th></tr></thead>
+          <tbody>
+            <tr><td><code>hongguo-v1.2.36-windows-amd64.zip</code></td><td>19,892,741 B</td><td><code>8D97CAA6B0DA0040B636D0F3441BF1BD4D7692A80E2B6DF2084A74B90686FA36</code></td></tr>
+            <tr><td><code>hongguo-v1.2.36-windows-amd64.exe</code></td><td>32,955,392 B</td><td><code>2565EBF5520E75C24FF4A615D56CE4FF764CF45ECB1C6CF9ACA22B7C500EF987</code></td></tr>
+            <tr><td><code>hongguo-v1.2.36-macos-universal.zip</code></td><td>27,877,116 B</td><td><code>B2F413BE241B2E6D6C1970C790069373D53F00623A501CC0978D44DEC0AB4283</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本项目为个人开发的<strong>非官方</strong>第三方客户端，与红果短剧官方无关，仅供个人学习交流，免费分享，禁止倒卖。版权归原作者「洋滨」所有。</p>
+    <p>镜像仓库只分发安装包，不包含源代码。上游项目：<a href="https://github.com/yangbin1322/hongguo-player">yangbin1322/hongguo-player</a> · 上游下载页：<a href="https://hongguo.235698.xyz">hongguo.235698.xyz</a></p>
+    <p>本页由 GitHub Pages 托管 · <a href="https://github.com/IvanXxxxyyuffff/hongguo-player/releases">全部版本与更新记录</a></p>
+  </div>
+</footer>
+
+<script>
+(async function () {
+  try {
+    var r = await fetch('https://api.github.com/repos/IvanXxxxyyuffff/hongguo-player/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) return;
+    var rel = await r.json();
+    var tag = rel.tag_name || '';
+    if (tag) {
+      document.getElementById('version-tag').textContent = tag;
+      document.getElementById('version-code').textContent = tag;
+    }
+    var map = {
+      'dl-win': /windows-amd64\.zip$/,
+      'dl-mac': /macos-universal\.zip$/,
+      'dl-exe': /windows-amd64\.exe$/
+    };
+    (rel.assets || []).forEach(function (a) {
+      Object.keys(map).forEach(function (id) {
+        if (map[id].test(a.name)) {
+          var el = document.getElementById(id);
+          if (el) el.href = a.browser_download_url;
+        }
+      });
+    });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
