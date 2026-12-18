@@ -1,36 +1,36 @@
 {
-  "tag": "v1.2.37",
-  "name": "短剧播放器 v1.2.37",
-  "published_at": "2026-12-15T13:57:13Z",
+  "tag": "v1.2.38",
+  "name": "短剧播放器 v1.2.38",
+  "published_at": "2026-12-17T08:31:04Z",
   "upstream": "https://github.com/yangbin1322/hongguo-player",
   "page": "https://ivanxxxxyyuffff.github.io/hongguo-player/",
   "assets": [
     {
-      "name": "hongguo-v1.2.37-macos-universal.zip",
-      "size": 27911095,
-      "sha256": "2103400F16FBD86998125EA0A7218B4533A4D1359A19BF2552F41FAE0546A2ED",
+      "name": "hongguo-v1.2.38-macos-universal.zip",
+      "size": 28000921,
+      "sha256": "CD70050D9BC4AE224B650D674FA41C0A40BDB80E30EEE3B62F01D820BB90FC3C",
       "platform": "macos",
       "kind": "zip",
-      "url": "https://github.com/IvanXxxxyyuffff/hongguo-player/releases/download/v1.2.37/hongguo-v1.2.37-macos-universal.zip",
-      "upstream": "https://github.com/yangbin1322/hongguo-player/releases/download/v1.2.37/hongguo-v1.2.37-macos-universal.zip"
+      "url": "https://github.com/IvanXxxxyyuffff/hongguo-player/releases/download/v1.2.38/hongguo-v1.2.38-macos-universal.zip",
+      "upstream": "https://github.com/yangbin1322/hongguo-player/releases/download/v1.2.38/hongguo-v1.2.38-macos-universal.zip"
     },
     {
-      "name": "hongguo-v1.2.37-windows-amd64.exe",
-      "size": 33005056,
-      "sha256": "1B139FFD28B34C71574721DB0539A71E956BC9867F71FAA00AC8B323FECC0297",
+      "name": "hongguo-v1.2.38-windows-amd64.exe",
+      "size": 33116160,
+      "sha256": "FDC25B7745971AC25B8AEB782090B147772A87FF11E5234C07C7A7E60C141D74",
       "platform": "windows",
       "kind": "exe",
-      "url": "https://github.com/IvanXxxxyyuffff/hongguo-player/releases/download/v1.2.37/hongguo-v1.2.37-windows-amd64.exe",
-      "upstream": "https://github.com/yangbin1322/hongguo-player/releases/download/v1.2.37/hongguo-v1.2.37-windows-amd64.exe"
+      "url": "https://github.com/IvanXxxxyyuffff/hongguo-player/releases/download/v1.2.38/hongguo-v1.2.38-windows-amd64.exe",
+      "upstream": "https://github.com/yangbin1322/hongguo-player/releases/download/v1.2.38/hongguo-v1.2.38-windows-amd64.exe"
     },
     {
-      "name": "hongguo-v1.2.37-windows-amd64.zip",
-      "size": 19916492,
-      "sha256": "F01FF783BE97D643AC3F18928AAA749042D18A23F757C2CD29929BBB3365F276",
+      "name": "hongguo-v1.2.38-windows-amd64.zip",
+      "size": 19962590,
+      "sha256": "6698B7FC66B14EAAC369DE9A2F7239319634BE26CE6054A6F6D2124AA430F649",
       "platform": "windows",
       "kind": "zip",
-      "url": "https://github.com/IvanXxxxyyuffff/hongguo-player/releases/download/v1.2.37/hongguo-v1.2.37-windows-amd64.zip",
-      "upstream": "https://github.com/yangbin1322/hongguo-player/releases/download/v1.2.37/hongguo-v1.2.37-windows-amd64.zip"
+      "url": "https://github.com/IvanXxxxyyuffff/hongguo-player/releases/download/v1.2.38/hongguo-v1.2.38-windows-amd64.zip",
+      "upstream": "https://github.com/yangbin1322/hongguo-player/releases/download/v1.2.38/hongguo-v1.2.38-windows-amd64.zip"
     }
   ]
 }
